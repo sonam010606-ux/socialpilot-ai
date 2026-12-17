@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialPilot AI — Desktop Control Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-purple': '#8758F2',
+        'electric-blue': '#009ADA',
+        'neon-cyan': '#34B5FA',
+        'success': '#22C55E',
+        'warning': '#F59E0B',
+        'light-primary': '#6B38D4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8455EF',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006591',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#39B8FD',
+        'light-on-secondary-container': '#004666',
+        'light-tertiary': '#855000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A76500',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A23',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#DED7E4',
+        'light-surface-bright': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F1FE',
+        'light-surface-container': '#F3EBF8',
+        'light-surface-container-high': '#EDE5F3',
+        'light-surface-container-highest': '#E7E0ED',
+        'light-on-surface': '#1D1A23',
+        'light-surface-variant': '#E8DFF3',
+        'light-on-surface-variant': '#494454',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CBC3D7',
+        'dark-primary': '#D0BCFF',
+        'dark-on-primary': '#3C0091',
+        'dark-primary-container': '#A078FF',
+        'dark-on-primary-container': '#14003B',
+        'dark-secondary': '#89CEFF',
+        'dark-on-secondary': '#00344D',
+        'dark-secondary-container': '#00A2E6',
+        'dark-on-secondary-container': '#00344E',
+        'dark-tertiary': '#FFB869',
+        'dark-on-tertiary': '#482900',
+        'dark-tertiary-container': '#CA801E',
+        'dark-on-tertiary-container': '#190B00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#07070C',
+        'dark-on-background': '#E7E0ED',
+        'dark-surface': '#0B0A12',
+        'dark-surface-dim': '#07070C',
+        'dark-surface-bright': '#2C2836',
+        'dark-surface-container-lowest': '#0F0D15',
+        'dark-surface-container-low': '#15131E',
+        'dark-surface-container': '#1B1826',
+        'dark-surface-container-high': '#252132',
+        'dark-surface-container-highest': '#302B40',
+        'dark-on-surface': '#E7E0ED',
+        'dark-surface-variant': '#332E3D',
+        'dark-on-surface-variant': '#CBC3D7',
+        'dark-outline': '#958EA0',
+        'dark-outline-variant': '#3A3546',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased selection:bg-electric-purple selection:text-light-on-primary">
+
+  <div class="relative min-h-[1024px] w-full bg-dark-background flex overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div aria-hidden="true" class="pointer-events-none fixed -top-32 left-48 w-96 h-96 rounded-full bg-electric-purple/15 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none fixed bottom-0 right-12 w-96 h-96 rounded-full bg-electric-blue/15 blur-3xl"></div>
+
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="min-h-[1024px] w-64 shrink-0 bg-dark-surface/90 backdrop-blur-md border-r border-dark-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl z-20" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-gradient-to-br from-light-primary to-light-secondary flex items-center justify-center shadow-lg shrink-0">
+            <span class="material-symbols-outlined text-light-on-primary text-headline-md" aria-hidden="true">smart_toy</span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-headline text-title-lg text-dark-on-surface leading-tight" data-design-text-token="title-lg">SocialPilot AI</h1>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-dark-secondary" data-design-text-token="label-md">Auto-Pilot ON</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Desktop primary navigation" class="flex flex-col gap-1.5">
+          <a href="DesktopControlCenter.html" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Control Center</span>
+          </a>
+          <a href="../viral-ideas-generator/ViralIdeasGenerator.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lightbulb</span>
+            <span data-design-text-token="label-lg">Viral Ideas</span>
+          </a>
+          <a href="../autonomous-agent/AutonomousAgent.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg">AI Agent Brain</span>
+          </a>
+          <a href="../video-analytics/VideoPerformanceAnalytics.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">Video Analytics</span>
+          </a>
+          <a href="../content-calendar/ContentCalendar.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="label-lg">Content Calendar</span>
+          </a>
+          <a href="../revenue-monetization/RevenueMonetization.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-lg">Revenue</span>
+          </a>
+          <a href="../system-architecture/SystemArchitecture.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container-high hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg">API &amp; Token Vault</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Creator Profile Card -->
+      <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYXprPdLiWrofGej1YlcVNDHlQ4PgZszD2gzSvUy-zluQ2yUTwy4OSbrrzpc4JBZvhACbiTsXjto2l4t4VxnB541xbMYGgrT2DgWydAyE47X8EPAQK3elL6V2F6NppTmxzcbESU4oPxkYOq17j-I--tMGiVB2zmrKONI-O5KcUpj-CdO6KdBA5MiSvAyHXegKySnkW5GBeo0b2kyvufHy_XF3ZRpBpEyKt_V2IHlbUG294M5uZzAsP" alt="Creator profile" class="w-10 h-10 rounded-full object-cover border border-dark-outline-variant shrink-0">
+        <div class="min-w-0">
+          <p class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">@socialpilot.ai</p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Pro Workspace</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Desktop Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-dark-background/80 backdrop-blur-md border-b border-dark-outline-variant px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">AI Autonomous Control Center</h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Unified Instagram, Facebook Page, AI Assistant &amp; Approval Queue</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div role="tablist" aria-label="Channel filter" class="inline-flex p-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant gap-1">
+            <button role="tab" aria-selected="true" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">All Channels</span>
+            </button>
+            <button role="tab" aria-selected="false" class="px-4 py-1.5 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">Instagram</span>
+            </button>
+            <button role="tab" aria-selected="false" class="px-4 py-1.5 rounded-full text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">Facebook</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-gutter-xl flex flex-col gap-section max-w-7xl w-full mx-auto">
+        <!-- 4-Column Executive KPI Row -->
+        <section aria-label="Performance telemetry" class="grid grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-dark-surface-container-low/80 backdrop-blur-md border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Views &amp; Reach</span>
+              <span class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">+24.8%</span>
+            </header>
+            <p class="font-display text-display-lg text-dark-on-surface tabular-nums" data-design-text-token="display-lg">1.42M</p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container-low/80 backdrop-blur-md border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Engagement Rate</span>
+              <span class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">+1.9%</span>
+            </header>
+            <p class="font-display text-display-lg text-dark-on-surface tabular-nums" data-design-text-token="display-lg">6.84%</p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container-low/80 backdrop-blur-md border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Est. Forecast</span>
+              <span class="font-label text-label-md text-dark-secondary" data-design-text-token="label-md">Model</span>
+            </header>
+            <p class="font-display text-display-lg text-dark-on-surface tabular-nums" data-design-text-token="display-lg">$4,280</p>
+          </article>
+
+          <article class="h-full rounded-lg bg-dark-surface-container-low/80 backdrop-blur-md border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Pending Approvals</span>
+              <span class="material-symbols-outlined text-warning text-title-md" aria-hidden="true">pending_actions</span>
+            </header>
+            <p class="font-display text-display-lg text-dark-on-surface tabular-nums" data-design-text-token="display-lg">2</p>
+          </article>
+        </section>
+
+        <!-- Two-Column Workspace: AI Command Assistant (Left) + Approval Queue & OAuth Status (Right) -->
+        <section class="grid grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left 7 Cols: AI Command Assistant -->
+          <div class="col-span-7 rounded-xl bg-dark-surface-container/85 backdrop-blur-md border border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-md shadow-xl">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-neon-cyan text-headline-md" aria-hidden="true">auto_awesome</span>
+                <h3 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">AI Command Assistant</h3>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-md text-dark-primary" data-design-text-token="label-md">Autonomous</span>
+            </header>
+
+            <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-neon-cyan" data-design-text-token="label-md">SocialPilot AI</span>
+              <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+                Morning! Your latest Reel hit 184K views (+42% retention). Tomorrow&#39;s schedule is staged and 2 items await your human approval on the right.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="px-3 py-1.5 rounded-full bg-dark-surface-container-high/80 border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-electric-purple">
+                <span data-design-text-token="label-md">Analyze my latest videos</span>
+              </button>
+              <button type="button" class="px-3 py-1.5 rounded-full bg-dark-surface-container-high/80 border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-electric-purple">
+                <span data-design-text-token="label-md">Generate 10 new video ideas</span>
+              </button>
+              <button type="button" class="px-3 py-1.5 rounded-full bg-dark-surface-container-high/80 border border-dark-outline-variant text-dark-on-surface font-label text-label-md hover:border-electric-purple">
+                <span data-design-text-token="label-md">Prepare tomorrow&#39;s posting schedule</span>
+              </button>
+            </div>
+
+            <form class="flex items-center gap-gutter-sm pt-2">
+              <div class="relative flex-1 flex items-center">
+                <span class="material-symbols-outlined absolute left-3.5 text-dark-primary text-title-md pointer-events-none" aria-hidden="true">terminal</span>
+                <input type="text" placeholder="Give SocialPilot AI a natural language command..." aria-label="Give SocialPilot AI a command" class="w-full rounded-full bg-dark-surface-container-low/90 border border-dark-outline-variant pl-10 pr-4 py-3 text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan focus:outline-none">
+              </div>
+              <button type="submit" aria-label="Send command" class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 5 Cols: Approval Queue & Meta OAuth Status -->
+          <div class="col-span-5 flex flex-col gap-gutter-lg">
+            <article class="rounded-xl bg-dark-surface-container/85 backdrop-blur-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Approval Queue</h3>
+                <span class="font-label text-label-md text-warning" data-design-text-token="label-md">Requires sign-off</span>
+              </header>
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_fjqIaihwVxTkzL3iE3qvaarpxr-Gc-ddgMjvek5iev7c-P-PlzjviEoM_QbIOH4ir85xfnOQ87NJNtZY1xS0BeFrLS2k44p03OiTNy6FzMwRuLiKHNFotgp_9yLzQKg7zkt5ASfUz6qN0nfUxHuNlDfxaakQXfWEl1kyWbPPHsmU2R4sD-Lq3oGR8xbYKe71Qr6NZ6lNi0Z_byxFxXtKSI9cc565dWnGRpGJTqtq51mXnXcBmA" alt="Scheduled Reel cover" class="w-20 h-14 rounded-sm object-cover shrink-0 border border-dark-outline-variant">
+                <div class="min-w-0">
+                  <h4 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">5 AI Hooks That Triple Retention</h4>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">IG Reels · Tomorrow 11:30 AM</p>
+                </div>
+              </div>
+              <footer class="flex items-center gap-gutter-sm">
+                <button type="button" class="flex-1 px-4 py-2.5 rounded-md bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary font-label text-label-md">
+                  <span data-design-text-token="label-md">Approve &amp; Schedule</span>
+                </button>
+                <button type="button" class="px-4 py-2.5 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Hold</span>
+                </button>
+              </footer>
+            </article>
+
+            <article class="rounded-xl bg-dark-surface-container-low/80 backdrop-blur-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Meta OAuth Sync</h3>
+                <span class="font-label text-label-md text-dark-secondary" data-design-text-token="label-md">Token Vault</span>
+              </header>
+              <div class="flex items-center justify-between py-1 border-b border-dark-outline-variant">
+                <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Instagram (@socialpilot.ai)</span>
+                <span class="font-label text-label-md text-success" data-design-text-token="label-md">Connected</span>
+              </div>
+              <div class="flex items-center justify-between py-1">
+                <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Facebook Page (Official)</span>
+                <span class="font-label text-label-md text-warning" data-design-text-token="label-md">Disconnected</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
