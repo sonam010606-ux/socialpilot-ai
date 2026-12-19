@@ -370,5 +370,113 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </div>
 
+<script>
+(async function () {
+  const API = "/api/posts";
+
+  async function fetchPosts() {
+    const res = await fetch(API);
+    if (!res.ok) throw new Error("Failed to load posts");
+    return res.json();
+  }
+
+  async function createPost(payload) {
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error("Failed to save post");
+    return res.json();
+  }
+
+  async function approvePost(id) {
+    const res = await fetch(`${API}/${id}/approve`, { method: "POST" });
+    if (!res.ok) throw new Error("Failed to approve post");
+    return res.json();
+  }
+
+  function renderQueue(posts) {
+    let box = document.getElementById("sp-db-queue");
+    if (!box) {
+      box = document.createElement("section");
+      box.id = "sp-db-queue";
+      box.style.cssText =
+        "max-width:960px;margin:24px auto;padding:16px;border:1px solid #2e3440;border-radius:12px;background:#11151c;color:#fff;font-family:sans-serif;";
+      document.body.appendChild(box);
+    }
+
+    const rows = posts.length
+      ? posts
+          .map(
+            (p) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #232a36;">
+            <div>
+              <strong>[${p.platform}]</strong> ${escapeHtml(p.caption || "")}
+              <div style="font-size:12px;opacity:.75;">
+                Status: <b>${p.status}</b>${p.scheduled_for ? ` • ${escapeHtml(p.scheduled_for)}` : ""}
+              </div>
+            </div>
+            ${
+              p.status !== "approved_for_publish"
+                ? `<button data-approve="${p.id}" style="padding:6px 12px;border-radius:8px;background:#22c55e;color:#000;font-weight:600;border:0;cursor:pointer;">Approve</button>`
+                : `<span style="font-size:12px;color:#22c55e;">Approved</span>`
+            }
+          </div>`
+          )
+          .join("")
+      : `<p style="opacity:.7;">अभी कोई पोस्ट नहीं है।</p>`;
+
+    box.innerHTML = `
+      <h3 style="margin:0 0 12px;">Live Approval Queue (PostgreSQL)</h3>
+      <form id="sp-post-form" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <select name="platform" style="padding:8px;border-radius:8px;background:#1a202c;color:#fff;border:1px solid #334155;">
+          <option value="facebook">Facebook</option>
+          <option value="instagram">Instagram</option>
+        </select>
+        <input name="caption" required placeholder="Caption / Reel hook..." style="flex:1;min-width:200px;padding:8px;border-radius:8px;background:#1a202c;color:#fff;border:1px solid #334155;" />
+        <input name="scheduled_for" placeholder="2026-12-19 21:30 IST" style="padding:8px;border-radius:8px;background:#1a202c;color:#fff;border:1px solid #334155;" />
+        <button type="submit" style="padding:8px 14px;border-radius:8px;background:#8758f2;color:#fff;font-weight:600;border:0;cursor:pointer;">Save Draft</button>
+      </form>
+      <div id="sp-queue-list">${rows}</div>
+    `;
+
+    const form = document.getElementById("sp-post-form");
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      await createPost({
+        platform: fd.get("platform"),
+        caption: fd.get("caption"),
+        scheduled_for: fd.get("scheduled_for") || null,
+      });
+      form.reset();
+      await refresh();
+    };
+
+    box.querySelectorAll("[data-approve]").forEach((btn) => {
+      btn.onclick = async () => {
+        await approvePost(btn.dataset.approve);
+        await refresh();
+      };
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  async function refresh() {
+    try {
+      const posts = await fetchPosts();
+      renderQueue(posts);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  refresh();
+})();
+</script>
 
 </body></html>
